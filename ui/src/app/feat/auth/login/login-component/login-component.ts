@@ -10,6 +10,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
 import { FloatLabelModule } from 'primeng/floatlabel';
+import { DialogModule } from 'primeng/dialog';
 
 @Component({
   selector: 'app-login-component',
@@ -20,6 +21,7 @@ import { FloatLabelModule } from 'primeng/floatlabel';
     PasswordModule,
     FloatLabelModule,
     ButtonModule,
+    DialogModule,
   ],
   templateUrl: './login-component.html',
 })
@@ -28,6 +30,7 @@ export class LoginComponent {
   private fb = inject(FormBuilder);
   loading = signal<boolean>(false);
   hasError = signal<boolean>(false);
+  showResetDialog = signal<boolean>(false);
   errorMessage = signal<string>('');
   router = inject(Router);
   form = this.fb.nonNullable.group({
@@ -53,6 +56,11 @@ export class LoginComponent {
 
   resetSession() {
     localStorage.clear();
+    this.showResetDialog.set(true);
+  }
+
+  closeResetDialog() {
+    this.showResetDialog.set(false);
     window.location.reload();
   }
 

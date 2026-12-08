@@ -50,3 +50,16 @@
     </form>
   </p-card>
 </div>
+
+<p-dialog
+  header="Tudo pronto"
+  [modal]="true"
+  [closable]="false"
+  [visible]="showResetDialog()"
+  [style]="{ width: '24rem' }"
+>
+  <p class="text-sm text-surface-700">Sua sessão foi reiniciada. Tente entrar novamente.</p>
+  <div class="flex justify-end mt-6">
+    <p-button label="OK" severity="success" (onClick)="closeResetDialog()" />
+  </div>
+</p-dialog>
