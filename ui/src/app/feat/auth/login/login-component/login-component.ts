@@ -51,6 +51,11 @@ export class LoginComponent {
     });
   }
 
+  resetSession() {
+    localStorage.clear();
+    window.location.reload();
+  }
+
   login() {
     this.loading.set(true);
     this.hasError.set(false);

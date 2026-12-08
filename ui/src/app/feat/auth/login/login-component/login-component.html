@@ -37,6 +37,15 @@
           [loading]="loading()"
           type="submit"
         />
+        <p-button
+          label="Problemas para entrar?"
+          icon="pi pi-refresh"
+          severity="secondary"
+          [text]="true"
+          styleClass="w-full"
+          type="button"
+          (onClick)="resetSession()"
+        />
       </div>
     </form>
   </p-card>
